@@ -1,6 +1,6 @@
 import {useState, type FormEvent} from 'react';
 import {X} from 'lucide-react';
-import type {GameEntry} from '../types/game';
+import type {GameEntry, IframeConfig} from '../types/game';
 
 interface AddGameModalProps {
   onClose: () => void;
@@ -9,10 +9,61 @@ interface AddGameModalProps {
 
 const CATEGORIES = ['Arcade', 'Puzzle', 'Strategy', 'Action', 'Sports'];
 
+function decodeHtmlEntities(value: string): string {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
+function parseIframeInput(rawInput: string, fallbackTitle: string): IframeConfig | null {
+  const trimmed = rawInput.trim();
+  if (!trimmed) return null;
+
+  if (trimmed.toLowerCase().includes('<iframe')) {
+    const attr = (name: string) => {
+      const re = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i');
+      const m = trimmed.match(re);
+      const val = m ? (m[1] ?? m[2] ?? m[3] ?? '') : '';
+      return decodeHtmlEntities(val.trim());
+    };
+
+    const src = attr('src');
+    if (!src) return null;
+
+    const scrollingAttr = attr('scrolling').toLowerCase();
+    const scrolling =
+      scrollingAttr === 'no' || scrollingAttr === 'yes' || scrollingAttr === 'auto'
+        ? scrollingAttr
+        : undefined;
+
+    return {
+      id: attr('id') || undefined,
+      src,
+      title: attr('title') || fallbackTitle,
+      name: attr('name') || undefined,
+      allow: attr('allow') || 'fullscreen; autoplay',
+      sandbox: attr('sandbox') || 'allow-scripts allow-same-origin allow-forms',
+      scrolling,
+      loading: 'lazy',
+    };
+  }
+
+  return {
+    src: decodeHtmlEntities(trimmed),
+    title: fallbackTitle,
+    allow: 'fullscreen; autoplay',
+    sandbox: 'allow-scripts allow-same-origin allow-forms',
+    loading: 'lazy',
+  };
+}
+
 export function AddGameModal({onClose, onAdd}: AddGameModalProps) {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Arcade');
-  const [iframeSrc, setIframeSrc] = useState('');
+  const [iframeInput, setIframeInput] = useState('');
   const [controls, setControls] = useState('Keyboard & Mouse');
   const [description, setDescription] = useState('');
   const [error, setError] = useState('');
@@ -20,17 +71,17 @@ export function AddGameModal({onClose, onAdd}: AddGameModalProps) {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const cleanTitle = title.trim();
-    const cleanSrc = iframeSrc.trim();
+    const parsedIframe = parseIframeInput(iframeInput, cleanTitle || 'Custom Iframe');
 
     if (!cleanTitle) {
       setError('Enter a game title.');
       return;
     }
-    if (!cleanSrc) {
-      setError('Enter an iframe URL or local path (e.g. /games/snake.html).');
+    if (!parsedIframe || !parsedIframe.src) {
+      setError('Paste an <iframe> HTML tag or enter a URL / path (e.g. ./games/snake.html).');
       return;
     }
-    if (cleanSrc.toLowerCase().startsWith('javascript:')) {
+    if (parsedIframe.src.toLowerCase().startsWith('javascript:')) {
       setError('Invalid iframe URL scheme.');
       return;
     }
@@ -45,17 +96,11 @@ export function AddGameModal({onClose, onAdd}: AddGameModalProps) {
       title: cleanTitle,
       category,
       description:
-        description.trim() || `Custom embedded HTML5 game loaded from ${cleanSrc}.`,
+        description.trim() || `Custom embedded HTML5 game loaded from ${parsedIframe.src}.`,
       controls: controls.trim() || 'Keyboard & Mouse',
       accent: '#10b981',
       isCustom: true,
-      iframe: {
-        src: cleanSrc,
-        title: cleanTitle,
-        allow: 'fullscreen; autoplay',
-        sandbox: 'allow-scripts allow-same-origin allow-forms',
-        loading: 'lazy',
-      },
+      iframe: parsedIframe,
     };
 
     onAdd(newGame);
@@ -127,14 +172,14 @@ export function AddGameModal({onClose, onAdd}: AddGameModalProps) {
 
           <div>
             <label htmlFor="iframe-src" className="block text-xs font-medium text-slate-300">
-              Iframe Source URL or Path
+              Iframe Code or Source URL
             </label>
-            <input
+            <textarea
               id="iframe-src"
-              type="text"
-              value={iframeSrc}
-              onChange={(e) => setIframeSrc(e.target.value)}
-              placeholder="/games/snake.html or https://example.com/game/"
+              rows={3}
+              value={iframeInput}
+              onChange={(e) => setIframeInput(e.target.value)}
+              placeholder='<iframe src="https://example.com/game" allowfullscreen></iframe> or ./games/snake.html'
               className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#0B1120] px-3 py-2 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
             />
           </div>

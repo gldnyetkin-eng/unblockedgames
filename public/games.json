@@ -7,11 +7,11 @@
       "category": "Arcade",
       "description": "Navigate the slate grid, collect amber energy cores, and beat your longest streak.",
       "controls": "Arrow Keys or WASD · Space to pause",
-      "coverImage": "/src/assets/images/cover_grid_snake_1796618916285.jpg",
+      "coverImage": "./src/assets/images/cover_grid_snake_1796618916285.jpg",
       "accent": "#10b981",
       "featured": true,
       "iframe": {
-        "src": "/games/snake.html",
+        "src": "./games/snake.html",
         "title": "Grid Snake",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
@@ -28,7 +28,7 @@
       "accent": "#38bdf8",
       "featured": false,
       "iframe": {
-        "src": "/games/snow-rider-3d.html",
+        "src": "./games/snow-rider-3d.html",
         "title": "Snow Rider 3D",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin allow-popups allow-forms",

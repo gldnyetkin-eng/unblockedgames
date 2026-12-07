@@ -44,7 +44,7 @@ export default function App() {
     async function loadCatalog() {
       try {
         setLoading(true);
-        const res = await fetch('/games.json');
+        const res = await fetch(`${import.meta.env.BASE_URL}games.json`);
         if (!res.ok) throw new Error(`Catalog request failed (${res.status})`);
         const data = (await res.json()) as GamesCatalog;
         if (!cancelled) {

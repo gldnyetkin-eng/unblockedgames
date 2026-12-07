@@ -29,6 +29,22 @@
   </head>
   <body class="bg-[#0B1120] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.__loadStaticEntry = function () {
+        if (window.__BREAKROOM_MOUNTED__ || window.__STATIC_LOADED__) return;
+        window.__STATIC_LOADED__ = true;
+        var s = document.createElement('script');
+        s.src = './static-entry.js';
+        document.body.appendChild(s);
+      };
+      window.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          if (!window.__BREAKROOM_MOUNTED__) {
+            window.__loadStaticEntry();
+          }
+        }, 600);
+      });
+    </script>
+    <script type="module" src="./src/main.tsx" onerror="window.__loadStaticEntry()"></script>
   </body>
 </html>
