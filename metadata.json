@@ -1,0 +1,8 @@
+{
+  "name": "Breakroom Arcade",
+  "description": "Unblocked HTML5 arcade game portal powered by a JSON iframe catalog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

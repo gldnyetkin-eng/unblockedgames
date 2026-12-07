@@ -1,0 +1,60 @@
+{
+  "catalogTitle": "Breakroom Arcade",
+  "games": [
+    {
+      "id": "grid-snake",
+      "title": "Grid Snake",
+      "category": "Arcade",
+      "description": "Navigate the slate grid, collect amber energy cores, and beat your longest streak.",
+      "controls": "Arrow Keys or WASD · Space to pause",
+      "coverImage": "/src/assets/images/cover_grid_snake_1796618916285.jpg",
+      "accent": "#10b981",
+      "featured": true,
+      "iframe": {
+        "src": "/games/snake.html",
+        "title": "Grid Snake",
+        "allow": "fullscreen; autoplay",
+        "sandbox": "allow-scripts allow-same-origin",
+        "loading": "eager"
+      }
+    },
+    {
+      "id": "snow-rider-3d",
+      "title": "Snow Rider 3D",
+      "category": "Sports",
+      "description": "Steer your sled down endless snowy mountain slopes, dodge trees and rocks, and collect gift boxes.",
+      "controls": "Left/Right or A/D Steer · Up/Space Jump",
+      "coverImage": "",
+      "accent": "#38bdf8",
+      "featured": false,
+      "iframe": {
+        "src": "/games/snow-rider-3d.html",
+        "title": "Snow Rider 3D",
+        "allow": "fullscreen; autoplay",
+        "sandbox": "allow-scripts allow-same-origin allow-popups allow-forms",
+        "scrolling": "no",
+        "frameBorder": 0,
+        "loading": "eager"
+      }
+    },
+    {
+      "id": "vex-7",
+      "title": "Vex 7",
+      "category": "Action",
+      "description": "Sprint, wall-jump, and dodge sawblades across fast-paced stickman parkour obstacle acts.",
+      "controls": "Arrow Keys or WASD Move/Jump · Down/S Slide",
+      "coverImage": "",
+      "accent": "#ef4444",
+      "featured": false,
+      "iframe": {
+        "src": "https://html5.gamedistribution.com/0c454c9562d249d28ba3a2b50564042c/?gd_sdk_referrer_url=https://gamedistribution.com/games/vex-7",
+        "title": "Vex 7",
+        "allow": "fullscreen; autoplay",
+        "sandbox": "allow-scripts allow-same-origin allow-popups allow-forms",
+        "scrolling": "no",
+        "frameBorder": 0,
+        "loading": "eager"
+      }
+    }
+  ]
+}
